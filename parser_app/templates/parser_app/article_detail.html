@@ -1,0 +1,126 @@
+{% extends 'parser_app/base.html' %}
+
+{% block title %}{{ article.title }} - Hacker News Parser{% endblock %}
+
+{% block extra_css %}
+<style>
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #ff6600;
+        text-decoration: none;
+        font-size: 14px;
+    }
+    .back-link:hover {
+        text-decoration: underline;
+    }
+    .article-header {
+        border-bottom: 2px solid #ff6600;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+    .article-rank {
+        display: inline-block;
+        background: #ff6600;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+    .article-title {
+        font-size: 26px;
+        color: #333;
+        margin: 15px 0;
+        line-height: 1.4;
+    }
+    .article-link {
+        color: #ff6600;
+        text-decoration: none;
+        font-size: 14px;
+        word-break: break-all;
+    }
+    .article-link:hover {
+        text-decoration: underline;
+    }
+    .article-details {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 4px;
+        margin: 20px 0;
+    }
+    .detail-row {
+        display: flex;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+    .detail-label {
+        font-weight: 600;
+        width: 150px;
+        color: #666;
+    }
+    .detail-value {
+        color: #333;
+        flex: 1;
+    }
+    .external-link-btn {
+        display: inline-block;
+        background: #ff6600;
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 4px;
+        margin-top: 20px;
+        font-weight: 500;
+    }
+    .external-link-btn:hover {
+        background: #e55a00;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<a href="{% url 'parser_app:article_list' %}" class="back-link">&larr; Back to list</a>
+
+<div class="article-header">
+    {% if article.rank %}
+        <div class="article-rank">#{{ article.rank }}</div>
+    {% endif %}
+    <h1 class="article-title">{{ article.title }}</h1>
+    <a href="{{ article.url }}" target="_blank" class="article-link">{{ article.url }}</a>
+</div>
+
+<div class="article-details">
+    <div class="detail-row">
+        <div class="detail-label">Points:</div>
+        <div class="detail-value">{{ article.points|default:"N/A" }}</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Author:</div>
+        <div class="detail-value">{{ article.author|default:"Anonymous" }}</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Comments:</div>
+        <div class="detail-value">{{ article.comments_count }}</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Parsed at:</div>
+        <div class="detail-value">{{ article.parsed_at|date:"F d, Y H:i:s" }}</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Parse Task:</div>
+        <div class="detail-value">{{ article.parse_task.name }}</div>
+    </div>
+    <div class="detail-row">
+        <div class="detail-label">Source URL:</div>
+        <div class="detail-value">{{ article.parse_task.source_url }}</div>
+    </div>
+</div>
+
+<a href="{{ article.url }}" target="_blank" class="external-link-btn">
+    View Original Article &rarr;
+</a>
+{% endblock %}

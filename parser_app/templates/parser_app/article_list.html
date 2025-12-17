@@ -1,0 +1,105 @@
+{% extends 'parser_app/base.html' %}
+
+{% block title %}Latest Articles - Hacker News Parser{% endblock %}
+
+{% block extra_css %}
+<style>
+    h2 {
+        color: #ff6600;
+        margin-bottom: 20px;
+        font-size: 28px;
+    }
+    .article-list {
+        list-style: none;
+    }
+    .article-item {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .article-item:last-child {
+        border-bottom: none;
+    }
+    .article-rank {
+        display: inline-block;
+        width: 30px;
+        color: #999;
+        font-weight: bold;
+    }
+    .article-title {
+        font-size: 16px;
+        font-weight: 500;
+        color: #333;
+        text-decoration: none;
+    }
+    .article-title:hover {
+        color: #ff6600;
+    }
+    .article-meta {
+        font-size: 13px;
+        color: #666;
+        margin-top: 5px;
+        padding-left: 30px;
+    }
+    .article-meta span {
+        margin-right: 15px;
+    }
+    .article-url {
+        color: #999;
+        font-size: 12px;
+        text-decoration: none;
+    }
+    .article-url:hover {
+        text-decoration: underline;
+    }
+    .no-articles {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+    }
+    .info-box {
+        background: #f9f9f9;
+        padding: 15px;
+        border-left: 4px solid #ff6600;
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>Latest Articles</h2>
+
+{% if articles %}
+    <div class="info-box">
+        <p>Showing {{ articles|length }} latest articles from Hacker News</p>
+    </div>
+    
+    <ul class="article-list">
+        {% for article in articles %}
+        <li class="article-item">
+            <span class="article-rank">{{ article.rank|default:"" }}</span>
+            <a href="{% url 'parser_app:article_detail' article.pk %}" class="article-title">
+                {{ article.title }}
+            </a>
+            <div class="article-meta">
+                {% if article.points %}
+                    <span>{{ article.points }} points</span>
+                {% endif %}
+                {% if article.author %}
+                    <span>by {{ article.author }}</span>
+                {% endif %}
+                {% if article.comments_count %}
+                    <span>{{ article.comments_count }} comments</span>
+                {% endif %}
+                <span>{{ article.parsed_at|date:"Y-m-d H:i" }}</span>
+                <span>Source: {{ article.parse_task.name }}</span>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="no-articles">
+        <p>No articles found. Run the parser to collect data.</p>
+        <p>Use: <code>python manage.py runparser</code></p>
+    </div>
+{% endif %}
+{% endblock %}
